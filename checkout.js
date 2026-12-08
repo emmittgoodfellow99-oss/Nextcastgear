@@ -1,26 +1,14 @@
-const products=[
-{id:"caddy",name:"Fishing Caddy",price:25},
-{id:"dock-rod",name:"Dock or Pier Rod Holder",price:10},
-{id:"wall-rod",name:"Wall-Mounted Rod Holder",price:10},
-{id:"wall-reel",name:"Wall-Mounted Reel Holder",price:5},
-{id:"hook-covers",name:"Treble Hook Covers",price:0.75},
-{id:"hook-setter",name:"Hook Setter (Jaw Jacker style)",price:40},
-{id:"skimmer",name:"Ice Fishing Skimmer",price:15},
-{id:"auger-cover",name:"Auger Blade Cover",price:10}
-];
-const money=n=>"$"+Number(n).toFixed(2)+" CAD";
-let cart={};try{cart=JSON.parse(localStorage.getItem("ncg_cart")||"{}");}catch(e){}
-const list=document.getElementById("checkoutItems"),subtotalEl=document.getElementById("checkoutSubtotal"),msg=document.getElementById("checkoutMessage");
-let total=0,quantity=0;
-const rows=Object.entries(cart).filter(([id,item])=>item&&item.qty>0).map(([id,item])=>{
- const p=products.find(x=>x.id===id);if(!p)return "";const q=Number(item.qty)||0;quantity+=q;total+=p.price*q;
- return `<div class="checkout-line"><span>${p.name} × ${q}</span><strong>${money(p.price*q)}</strong></div>`;
-}).join("");
-list.innerHTML=rows||"Your cart is empty.";
-subtotalEl.textContent=money(total);
-const form=document.getElementById("shippingForm");
-form.addEventListener("submit",e=>{
- e.preventDefault();
- if(!quantity){msg.textContent="Your cart is empty. Go back to the store and add an item first.";return;}
- msg.textContent="PayPal is not connected yet. Your shipping details have not been sent or saved. Please wait until checkout is connected.";
-});
+const CART_KEY='nextCastGearCart';
+const money=n=>'$'+Number(n).toFixed(2)+' CAD';
+const items=document.getElementById('checkoutItems'),subtotal=document.getElementById('checkoutSubtotal');
+function readCart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||'{}')}catch{return {}}}
+function writeCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));render()}
+function render(){
+ const cart=readCart(),names=Object.keys(cart);let total=0;
+ if(!names.length){items.innerHTML='<p>Your cart is empty. <a href="index.html">Browse the products</a>.</p>';}
+ else {items.innerHTML=names.map(name=>{const p=Number(cart[name].price),q=Number(cart[name].qty);total+=p*q;return `<div class="checkout-line"><div><strong>${name}</strong><span>${money(p)} each</span></div><div class="quantity-controls"><button data-action="minus" data-name="${name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">−</button><span>${q}</span><button data-action="plus" data-name="${name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">+</button><button class="remove-button" data-action="remove" data-name="${name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">Remove</button></div><strong>${money(p*q)}</strong></div>`}).join('')}
+ subtotal.textContent=money(total);
+ items.querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',()=>{const c=readCart(),n=b.dataset.name;if(!c[n])return;if(b.dataset.action==='plus')c[n].qty++;if(b.dataset.action==='minus')c[n].qty--;if(b.dataset.action==='remove'||c[n].qty<=0)delete c[n];writeCart(c)}));
+}
+document.getElementById('clearCart').addEventListener('click',()=>writeCart({}));
+render();

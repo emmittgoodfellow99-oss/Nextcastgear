@@ -1,48 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Checkout | Next Cast Gear</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header class="checkout-header">
-  <a class="brand" href="index.html">NEXT CAST <span>GEAR</span></a>
-  <p>Secure checkout</p>
-</header>
-<main class="checkout-page">
-  <a class="back-link" href="index.html#cart">← Back to cart</a>
-  <h1>Checkout</h1>
-  <p class="checkout-intro">Review your items and enter your shipping details.</p>
-  <div class="checkout-grid">
-    <section class="checkout-panel">
-      <h2>Your order</h2>
-      <div id="checkoutItems" class="checkout-items">Your cart is empty.</div>
-      <div class="checkout-total"><span>Subtotal</span><strong id="checkoutSubtotal">$0.00 CAD</strong></div>
-      <p class="checkout-small">Shipping will be added after package size and destination are connected to Canada Post rates.</p>
-    </section>
-    <section class="checkout-panel">
-      <h2>Shipping information</h2>
-      <form id="shippingForm">
-        <label>Full name<input name="name" autocomplete="name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Address<input name="address" autocomplete="street-address" required></label>
-        <div class="checkout-fields">
-          <label>City<input name="city" autocomplete="address-level2" required></label>
-          <label>Province<input name="province" autocomplete="address-level1" required></label>
-        </div>
-        <div class="checkout-fields">
-          <label>Postal code<input name="postal" autocomplete="postal-code" required></label>
-          <label>Country<select name="country" required><option value="Canada" selected>Canada</option></select></label>
-        </div>
-        <p class="payment-notice"><strong>PayPal setup still required.</strong> Payments cannot be accepted until a secure server connection is configured with the store's PayPal account and verified order totals.</p>
-        <button class="cta checkout-submit" type="submit">Continue to PayPal (not connected)</button>
-        <p id="checkoutMessage" class="checkout-small" role="status"></p>
-      </form>
-    </section>
-  </div>
-</main>
-<footer><a class="brand" href="index.html">NEXT CAST <span>GEAR</span></a><p>Where every cast counts.</p></footer>
-<script src="checkout.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Cart | Next Cast Gear</title><link rel="stylesheet" href="styles.css"></head>
+<body class="inner-page">
+<header class="inner-nav"><a class="brand" href="index.html">NEXT CAST <span>GEAR</span></a><a class="cart-link" href="index.html">Continue shopping</a></header>
+<main class="inner-main"><p class="eyebrow">YOUR SELECTION</p><h1 class="inner-title">Shopping cart</h1>
+<div id="checkoutItems" class="checkout-items"></div>
+<div class="checkout-total"><strong>Subtotal</strong><strong id="checkoutSubtotal">$0.00 CAD</strong></div>
+<p class="checkout-note">Shipping is not included yet. Live Canada Post rates and secure payment processing are not connected in this version.</p>
+<div class="checkout-actions"><button id="clearCart" class="secondary-button">Clear cart</button><a class="cta" href="index.html">Continue shopping</a></div>
+<div id="checkoutMessage" class="checkout-note" role="status"></div>
+</main><footer><a class="brand" href="index.html">NEXT CAST <span>GEAR</span></a><p>Where every cast counts.</p></footer>
+<script src="checkout.js"></script></body></html>
