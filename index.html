@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Next Cast Gear | Where every cast counts</title>
 <link rel="stylesheet" href="styles.css">
+<script src="https://www.paypal.com/sdk/js?client-id=BAApzx6dYiOgtrAFI-n15JXlEGD0eJ6eRffC-usnGdGIMRfMelfgC6SyDtcFVqXNGe29BO1WRIO8JBy-oo&currency=CAD&intent=capture"></script>
 </head>
 <body>
 <header class="hero">
@@ -22,26 +23,9 @@
 <article class="product"><div class="product-art art-g">07 <span>ICE FISHING</span></div><h3>Ice Fishing Skimmer</h3><p class="price">$15.00 CAD</p><button data-name="Ice Fishing Skimmer" data-price="15">Add to cart</button></article>
 <article class="product"><div class="product-art art-h">08 <span>PROTECTION</span></div><h3>Auger Blade Cover</h3><p class="price">$10.00 CAD</p><button data-name="Auger Blade Cover" data-price="10">Add to cart</button></article>
 </section>
-<section id="cart" class="cart"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2></div><div id="cartItems" class="cart-items">Your cart is empty.</div><div class="cart-bottom"><strong>Subtotal <span id="subtotal">$0.00 CAD</span></strong><p>Shipping will be calculated separately using package size and destination. Checkout and live Canada Post rates are not connected in this preview.</p><button id="checkout" class="cta" disabled>Checkout (setup needed)</button></div></section>
+<section id="cart" class="cart"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2></div><div id="cartItems" class="cart-items">Your cart is empty.</div><div class="cart-bottom"><strong>Subtotal <span id="subtotal">$0.00 CAD</span></strong><p>Shipping will be calculated separately using package size and destination. Checkout and live Canada Post rates are not connected in this preview.</p><div id="paypal-button-container" aria-label="PayPal Sandbox checkout"></div>
+<p id="paypal-status" class="payment-status" role="status">PayPal Sandbox test checkout. No real payment will be taken.</p></div></section>
 </main>
-<footer><a class="brand" href="#">NEXT CAST <span>GEAR</span></a><p>Where every cast counts.</p><small>Store preview · Prices shown in CAD</small><p><button type="button" id="adminOpen" class="admin-link">Admin</button></p></footer>
-<div id="adminDialog" class="admin-dialog" hidden>
-  <section class="admin-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <button type="button" id="adminClose" class="admin-close" aria-label="Close admin">×</button>
-    <p class="eyebrow">NEXT CAST GEAR</p><h2 id="adminTitle">Admin access</h2>
-    <form id="adminLogin">
-      <label for="adminCode">Enter admin code</label>
-      <input id="adminCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" required>
-      <p id="adminError" class="admin-error" role="alert" hidden>That code is incorrect. Try again.</p>
-      <button class="cta" type="submit">Unlock admin</button>
-    </form>
-    <div id="adminUnlocked" hidden>
-      <h3>Admin unlocked</h3>
-      <p>This is the website preview's admin gate. Inventory changes and customer orders are not connected yet.</p>
-      <button type="button" id="adminLock" class="admin-lock">Lock admin</button>
-    </div>
-    <p class="admin-note">Important: this is only a front-end access gate. The code is visible in the website files, so it is not secure for protecting real orders, customer information, or inventory.</p>
-  </section>
-</div>
+<footer><a class="brand" href="#">NEXT CAST <span>GEAR</span></a><p>Where every cast counts.</p><small>Store preview · Prices shown in CAD</small></footer>
 <script src="script.js"></script>
 </body></html>
