@@ -1,14 +1,10 @@
-const CART_KEY='nextCastGearCart';
-const money=n=>'$'+Number(n).toFixed(2)+' CAD';
-const items=document.getElementById('checkoutItems'),subtotal=document.getElementById('checkoutSubtotal');
-function readCart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||'{}')}catch{return {}}}
-function writeCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));render()}
-function render(){
- const cart=readCart(),names=Object.keys(cart);let total=0;
- if(!names.length){items.innerHTML='<p>Your cart is empty. <a href="index.html">Browse the products</a>.</p>';}
- else {items.innerHTML=names.map(name=>{const p=Number(cart[name].price),q=Number(cart[name].qty);total+=p*q;return `<div class="checkout-line"><div><strong>${name}</strong><span>${money(p)} each</span></div><div class="quantity-controls"><button data-action="minus" data-name="${name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">−</button><span>${q}</span><button data-action="plus" data-name="${name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">+</button><button class="remove-button" data-action="remove" data-name="${name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">Remove</button></div><strong>${money(p*q)}</strong></div>`}).join('')}
- subtotal.textContent=money(total);
- items.querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',()=>{const c=readCart(),n=b.dataset.name;if(!c[n])return;if(b.dataset.action==='plus')c[n].qty++;if(b.dataset.action==='minus')c[n].qty--;if(b.dataset.action==='remove'||c[n].qty<=0)delete c[n];writeCart(c)}));
-}
-document.getElementById('clearCart').addEventListener('click',()=>writeCart({}));
-render();
+// Paste the PayPal Sandbox Client ID from your parent/guardian's developer app below.
+// Do not add a PayPal Secret or private/live key to this website.
+const PAYPAL_SANDBOX_CLIENT_ID="PASTE_YOUR_PAYPAL_SANDBOX_CLIENT_ID_HERE";
+function itemsInCart(){let c=getCart();return Object.entries(c).map(([id,qty])=>({p:PRODUCTS.find(p=>p.id===id),qty:Number(qty)})).filter(x=>x.p&&x.qty>0)}
+function cartSubtotal(){return itemsInCart().reduce((s,x)=>s+x.p.price*x.qty,0)}
+function renderCart(){let root=document.getElementById("cart-items"),items=itemsInCart();root.innerHTML=items.length?items.map(({p,qty})=>`<div class="cart-item"><div><h3>${p.name}</h3><p>${money(p.price)} each</p><div class="qty-controls"><button onclick="changeQty('${p.id}',-1)">−</button><strong>${qty}</strong><button onclick="changeQty('${p.id}',1)">+</button></div></div><div><strong>${money(p.price*qty)}</strong><br><button class="remove-button" onclick="removeItem('${p.id}')">Remove</button></div></div>`).join(""):'<p class="empty-cart">Your cart is empty. <a href="index.html#products">Browse products</a>.</p>';document.getElementById("subtotal").textContent=money(cartSubtotal());document.getElementById("total").textContent=money(cartSubtotal());updateCount()}
+function changeQty(id,d){let c=getCart();c[id]=(c[id]||0)+d;if(c[id]<=0)delete c[id];saveCart(c);renderCart()}
+function removeItem(id){let c=getCart();delete c[id];saveCart(c);renderCart()}
+function setupPayPal(){if(!PAYPAL_SANDBOX_CLIENT_ID||PAYPAL_SANDBOX_CLIENT_ID.startsWith("PASTE_"))return;let s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(PAYPAL_SANDBOX_CLIENT_ID)+"&currency=CAD&intent=capture";s.onload=()=>{if(!window.paypal)return;paypal.Buttons({createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{currency_code:"CAD",value:cartSubtotal().toFixed(2)},description:"Next Cast Gear order"}]}),onApprove:(data,actions)=>actions.order.capture().then(details=>{document.getElementById("paypal-message").textContent="Sandbox test payment completed. This is a test transaction.";localStorage.removeItem("ncg-cart");renderCart()}),onError:e=>{document.getElementById("paypal-message").textContent="PayPal checkout error. Please try again.";console.error(e)}}).render("#paypal-button-container")};document.head.appendChild(s)}
+document.addEventListener("DOMContentLoaded",()=>{renderCart();let y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();setupPayPal()});

@@ -1,24 +1,15 @@
-NEXT CAST GEAR — PRODUCT DETAILS + INVENTORY UPDATE
+NEXT CAST GEAR WEBSITE
 
-Files:
-- index.html
-- script.js
-- styles.css
+ZIP contains the site files at the root. Upload/replace these files in Netlify.
+Homepage: index.html
+Separate cart: checkout.html
+Product detail template: product.html?item=product-id
 
-Install:
-1. Replace the three matching files in your Netlify website project with these files.
-2. Deploy the updated site to Netlify.
-3. Open Admin in the footer and enter 889262.
-4. Enter your current stock quantities. Stock is saved in the browser/device where you edit it.
+Homepage has no cart list at the bottom. The header Go to Cart link opens checkout.html. Cart persists across pages in browser localStorage.
 
-Important:
-This version is a front-end preview. Inventory is stored in that browser only (localStorage), so it does not sync between browsers/devices and it is not a secure live inventory system. The admin code is client-side and visible in the website source. Do not use this for private customer/order data. A backend is needed for shared, protected inventory and order-based stock deductions.
+Add product images by replacing the "Product photo coming soon" placeholders in index.html/product.js.
 
-Product photo areas are placeholders for now. Photos can be added to the product data and detail view in a later update.
+Products and prices are in script.js.
 
-CHECKOUT PAGE UPDATE:
-- checkout.html is a separate checkout page.
-- Cart contents persist in this browser using localStorage.
-- checkout.js displays the cart and shipping form.
-- PayPal is not live yet. A secure server must create/capture PayPal orders and validate prices/stock; do not put a PayPal client secret in website JavaScript.
-- A parent/guardian should manage the PayPal business account and credentials. Use PayPal sandbox first.
+PAYPAL SANDBOX:
+In checkout.js, replace PASTE_YOUR_PAYPAL_SANDBOX_CLIENT_ID_HERE with your PayPal Sandbox Client ID. Do not put a PayPal Secret/private key in front-end code. This is a client-side Sandbox demo only, not secure live payment processing. A real store needs server-side order creation/capture and order verification.
